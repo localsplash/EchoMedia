@@ -1,6 +1,8 @@
 # Private media origin: no published port or public hostname.
+# EchoBeat: named echobeat-media so this stack can share a Docker host with a
+# standard Echo stack.
 services:
-  echo-media:
+  echobeat-media:
     build:
       context: .
       args:
@@ -10,8 +12,8 @@ services:
       labels:
         org.opencontainers.image.revision: ${ECHO_MEDIA_REVISION:-${BUILD_REVISION-}}
         org.opencontainers.image.source: https://github.com/localsplash/EchoMedia
-    image: echo-media:${ECHO_MEDIA_TAG:-dev}
-    container_name: ${ECHO_MEDIA_CONTAINER_NAME:-echo-media}
+    image: echobeat-media:${ECHO_MEDIA_TAG:-dev}
+    container_name: ${ECHO_MEDIA_CONTAINER_NAME:-echobeat-media}
     environment:
       TZ: ${TZ:-America/Los_Angeles}
       PORT: "8082"
