@@ -1,5 +1,12 @@
 # EchoMedia
 
+## EchoBeat branch
+
+This branch serves the temporary EchoBeat deployment. The application is
+unchanged from `main`; only `compose.yaml` differs, naming the service, image
+and container `echobeat-media` so the stack can share a Docker host with a
+standard Echo stack. Deployment is described in EchoWeb's `deploy/echobeat`.
+
 EchoMedia serves existing media files over HTTP. `src/server.js` reads only
 `PORT` (default `8082`) and `MEDIA_ROOT` (default `/media`) from the environment.
 It has no SQL driver, no `echo_tbl_Settings` reader, and no NocoDB client.
